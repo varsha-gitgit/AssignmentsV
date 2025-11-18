@@ -1,0 +1,284 @@
+Create database Assignment1;
+use Assignment1;
+ 
+1
+ CREATE TABLE Students (
+    StudentID INT PRIMARY KEY,
+    Name VARCHAR(50)
+);
+ 
+CREATE TABLE Contact (
+    StudentID INT,
+    PhoneNumber VARCHAR(20),
+    FOREIGN KEY (StudentID) REFERENCES Students(StudentID)
+);
+ 
+INSERT INTO Students VALUES
+(101, 'Ravi'),
+(102, 'Anita'),
+(103, 'John');
+ 
+INSERT INTO Contact VALUES
+(101, '98765'),
+(101, '87654'),
+(102, '99900'),
+(103, '88888'),
+(103, '77777'),
+(103, '66666');
+ 
+select * from Students;
+select * from Contact;
+ 
+ 
+2----------------------------------
+CREATE TABLE Orders (
+    OrderID VARCHAR(10) primary key ,
+    Customer VARCHAR(50)
+);
+ 
+CREATE TABLE Items (
+    OrderID VARCHAR(10) ,
+    Item VARCHAR(50),
+    foreign key (OrderID) references Orders(OrderID)
+);
+ 
+INSERT INTO Orders VALUES
+('O1', 'Raj'),
+('O2', 'Sam'),
+('O3', 'Raj');
+ 
+INSERT INTO Items VALUES
+('O1', 'Pen'),
+('O1', 'Pencil'),
+('O2', 'Notebook'),
+('O3', 'Eraser'),
+('O3', 'Marker'),
+('O3', 'Pen');
+ 
+Select * from Orders;
+Select * from Items;
+ 
+3 ---------------------------------
+CREATE TABLE Employees (
+    EmpID INT PRIMARY KEY,
+    EmpName VARCHAR(50)
+);
+ 
+ 
+CREATE TABLE ESkills (
+    EmpID INT,
+    Skill VARCHAR(50),
+    PRIMARY KEY (EmpID, Skill),
+    FOREIGN KEY (EmpID) REFERENCES Employees(EmpID)
+);
+ 
+INSERT INTO Employees VALUES
+(1, 'Ramesh'),
+(2, 'Anita'),
+(3, 'John');
+ 
+INSERT INTO ESkills VALUES
+(1, 'Java'),
+(1, 'Python'),
+(2, 'Excel'),
+(3, 'C++'),
+(3, 'Java'),
+(3, 'HTML');
+ 
+ 
+Select * from Employees;
+Select * from ESkills;
+ 
+4 -----------------------------------------
+CREATE TABLE Customers (
+    CustID INT primary key,
+    Name VARCHAR(50),
+    City VARCHAR(50),
+    State VARCHAR(50),
+    Country VARCHAR(50)
+);
+ 
+INSERT INTO Customers VALUES
+(1, 'Meera', 'Hyderabad', 'Telangana', 'India'),
+(2, 'Ajay', 'Pune', 'Maharashtra', 'India');
+
+Select * from Customers;
+ 
+5 ----------------------------------------------
+ 
+CREATE TABLE Students2 (
+    StudentID INT PRIMARY KEY,
+    StudentName VARCHAR(50)
+);
+ 
+CREATE TABLE Course (
+    CourseID VARCHAR(10) PRIMARY KEY,
+    CourseName VARCHAR(50),
+    Faculty VARCHAR(50)
+);
+ 
+CREATE TABLE SCourses (
+    StudentID INT,
+    CourseID VARCHAR(10),
+    Marks INT,
+    PRIMARY KEY(StudentID, CourseID)
+);
+ 
+INSERT INTO Students2 VALUES
+(1, 'Ramesh'),
+(2, 'Anita');
+ 
+INSERT INTO Course VALUES
+('C1', 'Java', 'Amit'),
+('C2', 'Python', 'Seema');
+ 
+INSERT INTO SCourses VALUES
+(1, 'C1', 90),
+(1, 'C2', 85),
+(2, 'C1', 78);
+ 
+
+Select * from SCourses;
+
+6 --------------------------------------
+ 
+CREATE TABLE Orders2 (
+    OrderID VARCHAR(10) PRIMARY KEY,
+    CustomerName VARCHAR(50)
+);
+ 
+CREATE TABLE Products (
+    ProductID VARCHAR(10) PRIMARY KEY,
+    ProductName VARCHAR(50)
+);
+ 
+CREATE TABLE ODetails (
+    OrderID VARCHAR(10),
+    ProductID VARCHAR(10),
+    Quantity INT,
+    PRIMARY KEY(OrderID, ProductID)
+);
+ 
+INSERT INTO Orders2 VALUES
+('O1', 'Raj'),
+('O2', 'Meena');
+ 
+INSERT INTO Products VALUES
+('P1', 'Pen'),
+('P2', 'Pencil');
+ 
+INSERT INTO OrderDetails VALUES
+('O1', 'P1', 2),
+('O1', 'P2', 1),
+('O2', 'P1', 3);
+ 
+select * from OrderDetails;
+7 ----------------------------------------
+CREATE TABLE Employees2 (
+    EmpID INT PRIMARY KEY,
+    EmpName VARCHAR(50)
+);
+ 
+CREATE TABLE Projects (
+    ProjectID VARCHAR(10) PRIMARY KEY,
+    ProjectName VARCHAR(50)
+);
+ 
+CREATE TABLE EmployeeProjects (
+    EmpID INT,
+    ProjectID VARCHAR(10),
+    HoursWorked INT,
+    PRIMARY KEY(EmpID, ProjectID),
+    FOREIGN KEY (EmpID) REFERENCES Employees2(EmpID),
+    FOREIGN KEY (ProjectID) REFERENCES Projects(ProjectID)
+);
+ 
+INSERT INTO Employees2 VALUES
+(1, 'Ravi'),
+(2, 'Anita');
+ 
+INSERT INTO Projects VALUES
+('P1', 'WebApp'),
+('P2', 'MobileApp');
+ 
+INSERT INTO EmployeeProjects VALUES
+(1, 'P1', 20),
+(1, 'P2', 30),
+(2, 'P1', 25);
+ 
+Select * from EmployeeProject;
+ 
+8 ----------------------------------------------
+CREATE TABLE Drivers (
+    DriverID VARCHAR(10) PRIMARY KEY,
+    DriverName VARCHAR(50)
+);
+ 
+CREATE TABLE Routes (
+    RouteID VARCHAR(10) PRIMARY KEY,
+    RouteName VARCHAR(50),
+    Distance VARCHAR(20)
+);
+ 
+CREATE TABLE DriverRoutes (
+    DriverID VARCHAR(10),
+    RouteID VARCHAR(10),
+    PRIMARY KEY(DriverID, RouteID),
+    FOREIGN KEY (DriverID) REFERENCES Drivers(DriverID),
+    FOREIGN KEY (RouteID) REFERENCES Routes(RouteID)
+);
+ 
+INSERT INTO Drivers VALUES
+('D1', 'Amit'),
+('D2', 'Sunil');
+ 
+INSERT INTO Routes VALUES
+('R1', 'Airport Route', '40 km'),
+('R2', 'City Route', '20 km');
+ 
+INSERT INTO DriverRoutes VALUES
+('D1', 'R1'),
+('D1', 'R2'),
+('D2', 'R1');
+
+Select * from DriverRoutes;
+ 
+9 --------------------------------------------
+CREATE TABLE Orders3 (
+    OrderID VARCHAR(10) PRIMARY KEY,
+    CustomerName VARCHAR(50),
+    City VARCHAR(50)
+);
+ 
+CREATE TABLE Products3 (
+    ProductID VARCHAR(10) PRIMARY KEY,
+    ProductName VARCHAR(50),
+    Price INT
+);
+ 
+CREATE TABLE OrderDetails3 (
+    OrderID VARCHAR(10),
+    ProductID VARCHAR(10),
+    Quantity INT,
+    PRIMARY KEY (OrderID, ProductID, Quantity),
+    FOREIGN KEY (OrderID) REFERENCES Orders3(OrderID),
+    FOREIGN KEY (ProductID) REFERENCES Products3(ProductID)
+);
+ 
+INSERT INTO Orders3 VALUES
+('O1', 'Ravi', 'Mumbai'),
+('O2', 'Meena', 'Delhi');
+ 
+INSERT INTO Products3 VALUES
+('P1', 'Pen', 10),
+('P2', 'Book', 100),
+('P3', 'Bag', 500);
+ 
+INSERT INTO OrderDetails3 VALUES
+('O1', 'P1', 2),
+('O1', 'P1', 3),
+('O2', 'P2', 1),
+('O2', 'P3', 1),
+('O2', 'P3', 2);
+ 
+Select * from OrderDetails3;
