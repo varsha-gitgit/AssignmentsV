@@ -1,0 +1,83 @@
+1.
+STUDENT(stud_id PK, stud_name, dept_id FK)
+ 
+DEPARTMENT(dept_id PK, dept_name, hod_id FK)
+ 
+HOD(hod_id PK, hod_name)
+ 
+--------------------------------------
+2.
+EMPLOYEE(emp_id PK, emp_name)
+ 
+CLIENT(client_id PK, client_name)
+ 
+PROJECT(proj_id PK, proj_name, client_id FK)
+ 
+EMP_PROJECT(emp_id FK, proj_id FK, PRIMARY KEY(emp_id, proj_id)
+ 
+--------------------------------------
+3.
+AUTHOR(author_id PK, author_name)
+ 
+PUBLISHER(publisher_id PK, publisher_name)
+ 
+BOOK(book_id PK, book_title, author_id FK, publisher_id FK)
+ 
+--------------------------------------
+4.
+CATEGORY(category PK, category_discount)
+ 
+PRODUCT(product_id PK, product_name, category FK)
+ 
+SALE(sale_id PK, product_id FK)
+ 
+--------------------------------------
+5.
+STUDENT(roll_no PK, stud_name)
+ 
+COURSE(course_id PK, course_name, credits)
+ 
+ENROLLMENT(roll_no FK, course_id FK, PRIMARY KEY(roll_no, course_id))
+ 
+--------------------------------------
+6.
+COURSE(course_code PK, course_name, faculty_id FK)
+ 
+FACULTY(faculty_id PK, faculty_name, room_no)
+ 
+ROOM(room_no PK, faculty_id FK)
+ 
+---------------------------------------
+7.
+CITY(city PK, pincode)
+ 
+CUSTOMER(cust_id PK, cust_name, city FK)
+ 
+ORDERS(order_id PK, cust_id FK)
+ 
+---------------------------------------
+8.
+WARDEN(warden_id PK, warden_name)
+ 
+ROOM(room_no PK, warden_id FK)
+ 
+STUDENT(student_id PK, student_name, room_no FK)
+ 
+---------------------------------------
+9.
+DOCTOR(doc_id PK, doc_name)
+ 
+ROOM(room_no PK, room_type)
+ 
+PATIENT(patient_id PK, patient_name, disease, room_no FK)
+ 
+---------------------------------------
+10.
+ 
+sale_id → sale_date, book_isbn, store_location
+ 
+book_isbn → book_title, author_id
+ 
+author_id → author_name
+ 
+store_location → store_manager
